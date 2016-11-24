@@ -92,3 +92,8 @@ output: {
   //只要再加上hash这个参数就可以了
   filename: '[name].[hash].js'
 },
+### 10  关于启用 webpack-dev-server 之后的页面自动刷新问题
+启动服务器
+1webpack-dev-server --progress --colors
+　　这会绑定一个小型express服务器到localhost:8080，来为你的静态资源及bundle（自动编译）服务。通过访问http://localhost:8080/webpack-dev-server/bundle，bundle每次重编译后浏览器页面都会自动更新。
+　　但这里可能会遇到，我们改动js文件，无法实时更新的问题，很大一部分原因是没有理解编译后的bundle是虚拟的问题，本地其实质是没有编译的，所以我们不能用本地的路径去处理，需要进行更改为http://localhost:8080/bundle.js.
